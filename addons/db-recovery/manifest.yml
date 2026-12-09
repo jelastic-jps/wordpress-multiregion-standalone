@@ -6,7 +6,7 @@ description:
   short: The add-on performs a comprehensive diagnostic of your database cluster and can perform automatic recovery.
 logo: https://cdn.jsdelivr.net/gh/jelastic-jps/mysql-cluster@master/addons/recovery/images/database-recovery.png
 
-baseUrl: https://raw.githubusercontent.com/sych74/wordpress-multiregion-standalone/JE-77018/addons/db-recovery
+baseUrl: https://cdn.jsdelivr.net/gh/jelastic-jps/wordpress-multiregion-standalone@master/addons/db-recovery
 
 targetNodes:
   nodeGroup: 
