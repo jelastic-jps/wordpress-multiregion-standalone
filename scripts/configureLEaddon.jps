@@ -22,7 +22,8 @@ actions:
         echo "deployHook=${baseUrl}/manageLEcerts.js\ndeployHookType=js" >> ${le_path}${le_custom}`;
         
       var cmd2 = `touch /root/` + CLUSTER_CONFIG + `; \
-        echo 'envName1=` + firstEnvName + `\nenvName2=` + secondEnvName + `\ncluster=true' >> ` + "/root/" + CLUSTER_CONFIG;
+        echo 'envName1=` + firstEnvName + `\nenvName2=` + secondEnvName + `\ncluster=true' >> ` + "/root/" + CLUSTER_CONFIG + `; \
+        grep -qxF /root/` + CLUSTER_CONFIG + ` /etc/jelastic/redeploy.conf || echo /root/` + CLUSTER_CONFIG + ` >> /etc/jelastic/redeploy.conf`;
       
       resp = api.environment.control.ExecCmdByGroup({
         envName: firstEnvName, 
