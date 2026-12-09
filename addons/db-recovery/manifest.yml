@@ -56,7 +56,16 @@ settings:
       required: true
 
 onAfterScaleOut[cp]: generate-share-keys
-onAfterRedeployContainer[cp]: generate-share-keys
+onAfterRedeployContainer[cp]:
+  - checkClustering:
+      nodeGroup: ${globals.nodeGroup}
+      app_id: ${globals.app_id}
+  - if (globals.cluster):
+    - if (globals.isSecondaryEnv):
+        setGlobals:
+          secondaryEnvName: ${globals.primaryEnvName}
+    - generate-share-keys:
+        id: ${nodes.cp.master.id}
 onBeforeStop:  eventDiagnostic
 onBeforeSetCloudletCount: eventDiagnostic
 

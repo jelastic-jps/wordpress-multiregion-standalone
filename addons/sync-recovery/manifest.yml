@@ -30,6 +30,17 @@ buttons:
     logsPath: /var/log/sync_diagnostic.log
     action: diagnostic
     
+onAfterRedeployContainer[cp]:
+  - checkClustering:
+      nodeGroup: ${globals.nodeGroup}
+      app_id: ${globals.app_id}
+  - if (globals.cluster):
+    - if (globals.isSecondaryEnv):
+        setGlobals:
+          secondaryEnvName: ${globals.primaryEnvName}
+    - generate-share-keys:
+        id: ${nodes.cp.master.id}
+
 onInstall:
   - checkClustering:
       nodeGroup: ${targetNodes.nodeGroup}
