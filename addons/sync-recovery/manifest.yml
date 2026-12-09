@@ -6,7 +6,7 @@ description:
   short: The add-on performs a diagnostic of your content synchronization between environments.
 logo: https://cdn.jsdelivr.net/gh/jelastic-jps/file-sync@master/images/icon.png
 
-baseUrl: https://cdn.jsdelivr.net/gh/jelastic-jps/wordpress-multiregion-standalone@master/addons/sync-recovery
+baseUrl: https://raw.githubusercontent.com/sych74/wordpress-multiregion-standalone/JE-77018/addons/sync-recovery
 
 targetNodes:
   nodeGroup: 

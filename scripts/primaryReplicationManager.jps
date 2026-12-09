@@ -3,7 +3,7 @@ id: multiregions-primary-replication-manager
 name: Multi-Regions Primary Replication Manager
 description: Multi-Regions Primary Replication Manager
 
-baseUrl: https://cdn.jsdelivr.net/gh/jelastic-jps/wordpress-multiregion-standalone@master
+baseUrl: https://raw.githubusercontent.com/sych74/wordpress-multiregion-standalone/JE-77018
 
 globals:
   db_user: ${settings.db_user}
